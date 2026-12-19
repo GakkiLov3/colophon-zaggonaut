@@ -1,27 +1,19 @@
-# Zaggonaut（Colophon 适配版）
+# Zaggonaut for Colophon
 
-构成主义 / 粗体海报风作品集主题，源自 [MiraHikari/astro-constructivist](https://github.com/MiraHikari/astro-constructivist)（MIT）。为 Colophon 重新以 Astro 5 + 原生 CSS 构建，不携带 React 岛，不打包 woff / ttf 字体（仅系统字体栈）。
+复古高对比个人站主题，Colophon 0.6.7 适配版。上游为 [RATIU5/zaggonaut](https://github.com/RATIU5/zaggonaut)（MIT）；本主题以 `themes/template` 共享层 + Astro 5 + 原生 CSS 重建，上游 `configuration.toml` 的站点设置迁到 Colophon `src/data/site.json` / `.site.json`。
 
 ## 保留的视觉与能力
 
-- 奶油纸色 `#f2eadb` / 炭黑 `#121110` 的构成主义版画气质：超大 Impact 风展示字、镂空描边标题、红色圆形与倾斜黑块几何、黑底滚动 marquee、粗边卡片与偏移硬阴影、等宽编号索引。
-- `themeColorHue`（默认 10 朱红；可用 220 蓝 / 145 绿 / 330 粉 / 24 橙 / 65 荧光黄绿）同时驱动主色按钮、marquee 符号、区块编号、下划线、链接强调与 hero 圆形；明暗模式均由同一色相生成。
-- 作品 case file：`/projects/` 海报卡片列表、`/projects/<slug>/` 详情页左侧项目元信息（本地化时段、编号、外链）+ 完整 Markdown 正文、封面真实宽高、分享、返回；未设置封面的项目用编号版式占位。
-- 动效：marquee 滚动、几何漂浮、卡片 hover 抬升、`IntersectionObserver` 章节显现（均为 CSS transition / animation，`prefers-reduced-motion` 下静止）；打印样式输出无 chrome 的可打印 dossier。
-- 明暗切换（`localStorage["colophon.theme"]` / 跟随系统，`◐` 按钮）、响应式 nav、⌘/Ctrl + K 聚焦搜索。
-- 完整 Colophon 地板：`/notes/` 365 天热力图时间线（无搜索 / 分享）、纯双时间线 `/archive/`、共享搜索（顶栏 SearchBox + `/search/` 页，索引文章 + 作品，排除小笺 / 草稿）、文章 / 作品分享 + 本地 SVG 二维码、GitHub 卡片 best-effort、KaTeX、逐条译文与 About 译文、双语外壳、内容卡片、`Powered by Colophon`。
-- `.site.json`：`themeColorHue`（默认 10）、`postsPerPage`、`features.rss`、`features.katex`；不声明阅读时间 / 字数统计 / 站点统计等额外能力。
-
-## 与上游的差异
-
-上游单文件 `cv.json` 的 profile / projects / 文案 / 导航 / SEO / 六套配色已拆分到 Colophon 固定内容模型：`profile.json`、`projects/*.md`、`site.json` 与 `menu` / 主题选项；不保留独立相册页（图片灯箱样式保留在正文 Markdown 能力中）。上游命令面板 / PosterStudio / PixelGlobe / 自定义光标 / Loader 等重型交互未移植；Cmd+K 接入共享搜索地板。
+- 复古黑白高对比：细横纹纸面、粗描边卡片、偏移硬阴影、等宽粗体小标签、棱角几何（切角方块 + 旋转描边方框）与像素感大标题；明暗主题（`localStorage["colophon.theme"]` + 跟随系统）。
+- `themeColorHue`（默认 152 祖母绿，number 0–360）驱动强调色、marquee 底色与色块；小号文字的主色表面在亮色下混合深色、暗色下用亮色相 + 深墨，保证可读对比度。
+- 选项：`themeColorHue`、`postsPerPage`、`features.rss`、`features.katex`。
+- 完整 Colophon 地板：文章 / 作品 / 小笺 / 标签 / 纯归档 / About / 顶栏 SearchBox + `/search/` 共享搜索 / 文章与作品分享 + 本地二维码 / GitHub 卡片 best-effort / 365 天小笺热力图 / 逐条译文 + `about.en.md` + 双语壳 / 内容卡片 / `Powered by Colophon` / KaTeX。
+- 系统字体栈（不打包字体文件）；作品 frontmatter 映射为 Colophon `cover/link/start/end/order` 升序；归档纯时间线，无独立相册 / 评论 / 友链等排除模块。
 
 ## 开发
 
 ```bash
 pnpm install
-pnpm build      # node src/_colophon/build-multilingual.mjs
-pnpm check      # astro check
+pnpm build
+pnpm check
 ```
-
-共享层由 `colophon-themes/scripts/sync-kit.mjs` 同步到 `src/_colophon/`；修改 `_shared` 后运行 `pnpm sync:kit:check` 与 `pnpm check:theme zaggonaut`。

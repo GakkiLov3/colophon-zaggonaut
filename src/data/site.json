@@ -1,0 +1,24 @@
+{
+  "themeColorHue": 152,
+  "lang": "zh_CN",
+  "features": {
+    "rss": true,
+    "katex": true,
+    "robots": true
+  },
+  "postsPerPage": 8,
+  "shareImage": "/uploads/banman-banner-2026-06-08.jpg",
+  "verification": {
+    "google": "",
+    "bing": ""
+  },
+  "analytics": {
+    "id": "",
+    "showOnSite": false
+  },
+  "identity": {
+    "logo": "/uploads/banman-logo-2026-06-08.jpg",
+    "favicon": "/uploads/banman-logo-2026-06-08.jpg",
+    "footer": "© 2026 半满 · 林小满"
+  }
+}
